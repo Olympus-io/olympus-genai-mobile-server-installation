@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from '@docusaurus/Link';
 import DemoSignup from '@site/src/components/DemoSignup';
+import { LINUX_MAC_INSTALL } from '@site/src/installCommands';
 import styles from './styles.module.css';
 
 /**
@@ -37,21 +38,20 @@ export default function ChoosePath(): ReactNode {
                 <span className={styles.codeDot} />
                 <span className={styles.codeDot} />
                 <span className={styles.codeDot} />
-                <span className={styles.codeLabel}>your server</span>
+                <span className={styles.codeLabel}>your server — Linux / macOS</span>
               </div>
+              {/* The same command as the Install page, from the same module: an installer
+                  started without DOCKER_USERNAME / DOCKER_TOKEN cannot pull Olympus's own
+                  images. This box used to show a shorter command without them. */}
               <pre className={styles.code}>
-                <code>{`docker run -d --name olympus-setup \\
-  -p 8888:8888 \\
-  -v /var/run/docker.sock:/var/run/docker.sock \\
-  -v "$HOME/olympus/app":"$HOME/olympus/app" \\
-  -v "$HOME/olympus/data":"$HOME/olympus/data" \\
-  -e HOST_PROJECT_ROOT="$HOME/olympus/app" \\
-  olympusmobile/olympus-master-setup:latest`}</code>
+                <code>{LINUX_MAC_INSTALL}</code>
               </pre>
             </div>
 
             <p className={styles.thenLine}>
-              Then open <code>http://&lt;server-ip&gt;:8888</code> and follow the 9-step wizard.
+              Then open <code>http://&lt;server-ip&gt;:8888</code> and follow the 9-step wizard. On
+              Windows, use the PowerShell or Command Prompt command in the{' '}
+              <Link to="/docs/install">install guide</Link>.
             </p>
 
             <ol className={styles.steps}>

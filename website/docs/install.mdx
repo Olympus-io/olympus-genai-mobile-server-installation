@@ -7,6 +7,8 @@ description: Run the pre-flight check, let Docker use your NVIDIA GPU if you hav
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import CodeBlock from '@theme/CodeBlock';
+import { LINUX_MAC_INSTALL, POWERSHELL_INSTALL, CMD_INSTALL } from '@site/src/installCommands';
 
 # Install Olympus
 
@@ -131,63 +133,17 @@ Pick your OS and run the command. It pulls the setup image (~few hundred MB) and
 <Tabs groupId="os">
 <TabItem value="linux-mac" label="🐧 Linux / 🍎 macOS" default>
 
-```bash
-mkdir -p "$HOME/olympus/app" "$HOME/olympus/data" && \
-docker rm -f olympus-setup >/dev/null 2>&1 || true && \
-docker pull olympusmobile/olympus-master-setup:latest && \
-docker run -d \
-  --name olympus-setup \
-  -p 8888:8888 \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v "$HOME/olympus/app":"$HOME/olympus/app" \
-  -v "$HOME/olympus/data":"$HOME/olympus/data" \
-  -e HOST_PROJECT_ROOT="$HOME/olympus/app" \
-  -e DOCKER_USERNAME="olympussupport" \
-  -e DOCKER_TOKEN="dckr_pat_nnZK2QRyooOHm944bKzRTKo12-w" \
-  olympusmobile/olympus-master-setup:latest >/dev/null && \
-docker logs -f olympus-setup
-```
+<CodeBlock language="bash">{LINUX_MAC_INSTALL}</CodeBlock>
 
 </TabItem>
 <TabItem value="windows-ps" label="🪟 Windows (PowerShell)">
 
-```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\olympus\app", "$env:USERPROFILE\olympus\data" | Out-Null; `
-docker rm -f olympus-setup *> $null; `
-docker pull olympusmobile/olympus-master-setup:latest; `
-docker run -d `
-  --name olympus-setup `
-  -p 8888:8888 `
-  -v /var/run/docker.sock:/var/run/docker.sock `
-  -v "${env:USERPROFILE}\olympus\app:/olympus/app" `
-  -v "${env:USERPROFILE}\olympus\data:/olympus/data" `
-  -e HOST_PROJECT_ROOT="/olympus/app" `
-  -e DOCKER_USERNAME="olympussupport" `
-  -e DOCKER_TOKEN="dckr_pat_nnZK2QRyooOHm944bKzRTKo12-w" `
-  olympusmobile/olympus-master-setup:latest > $null; `
-docker logs -f olympus-setup
-```
+<CodeBlock language="powershell">{POWERSHELL_INSTALL}</CodeBlock>
 
 </TabItem>
 <TabItem value="windows-cmd" label="🪟 Windows (Command Prompt)">
 
-```batch
-if not exist "%USERPROFILE%\olympus\app" mkdir "%USERPROFILE%\olympus\app"
-if not exist "%USERPROFILE%\olympus\data" mkdir "%USERPROFILE%\olympus\data"
-docker rm -f olympus-setup >nul 2>&1
-docker pull olympusmobile/olympus-master-setup:latest && ^
-docker run -d ^
-  --name olympus-setup ^
-  -p 8888:8888 ^
-  -v /var/run/docker.sock:/var/run/docker.sock ^
-  -v "%USERPROFILE%\olympus\app:/olympus/app" ^
-  -v "%USERPROFILE%\olympus\data:/olympus/data" ^
-  -e HOST_PROJECT_ROOT="/olympus/app" ^
-  -e DOCKER_USERNAME="olympussupport" ^
-  -e DOCKER_TOKEN="dckr_pat_nnZK2QRyooOHm944bKzRTKo12-w" ^
-  olympusmobile/olympus-master-setup:latest >nul && ^
-docker logs -f olympus-setup
-```
+<CodeBlock language="batch">{CMD_INSTALL}</CodeBlock>
 
 </TabItem>
 </Tabs>

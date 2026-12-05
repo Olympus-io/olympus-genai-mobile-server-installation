@@ -18,9 +18,12 @@ docker run -d --name olympus-setup \
   -v "$HOME/olympus/app":"$HOME/olympus/app" \
   -v "$HOME/olympus/data":"$HOME/olympus/data" \
   -e HOST_PROJECT_ROOT="$HOME/olympus/app" \
+  -e DOCKER_USERNAME="olympussupport" -e DOCKER_TOKEN="<pull token — see SETUP.md>" \
   olympusmobile/olympus-master-setup:latest
 # Open http://<server-ip>:8888 → 9-step wizard
 ```
+
+> The real commands live in `website/src/installCommands.ts` (rendered by the Install page and the home page) and in `SETUP.md` / `README.md`. **Every one must pass `DOCKER_USERNAME` and `DOCKER_TOKEN`**: Olympus's images are private on Docker Hub, and an installer started without them fails the deploy on all eight `olympusmobile/*` images. `website/scripts/check-install-commands.mjs` fails the site build when a command lacks them, or when the token differs between those files (2026-12-05: the home page showed a command without them).
 
 Don't update this snippet here in isolation — it must stay aligned with the wizard's expected launch command (changes to `HOST_PROJECT_ROOT`, mounts, image tag, port all start in `olympus_master_setup_app/`).
 
