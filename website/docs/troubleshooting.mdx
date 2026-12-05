@@ -90,15 +90,21 @@ Then either stop that program, **or run the installer on a different host port**
 </details>
 
 <details>
-<summary><strong>❌ "denied: requested access to the resource is denied" when pulling the image</strong></summary>
+<summary><strong>❌ "This installer cannot download Olympus", or the deploy fails with "Failed to pull … olympusmobile/…" / "pull access denied"</strong></summary>
 
-The install command ships with a read-only Docker Hub credential, so this usually means Docker isn't passing it through. Most often this happens if you have a personal `docker login` overriding it. Quick test:
+Olympus's own images are private on Docker Hub. The install command signs the installer in with a read-only Docker Hub key: the `DOCKER_USERNAME` and `DOCKER_TOKEN` lines. An installer started without them, from a shortened or older copy of the command, downloads every other image and is then refused all of Olympus's. The wizard says so at the top of every step, and the deploy stops with the same message.
+
+Check the installer you are running. It prints **2** when it is signed in:
 
 ```bash
-docker logout
+docker inspect olympus-setup --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -c '^DOCKER_'
 ```
 
-Then re-run the install command. If it still fails, double-check that you copy-pasted the command exactly, including the `DOCKER_USERNAME` and `DOCKER_TOKEN` lines.
+**0:** run the install command from [Install](./install) again, exactly as shown. It replaces the installer with one that is signed in. The wizard's answers are not kept, so fill them in again, then deploy.
+
+**2, and Docker Hub still refuses:** the key in your copy of the command was replaced. Copy the current command from [Install](./install) and run it again.
+
+If the very first step, `docker pull olympusmobile/olympus-master-setup`, fails with "unauthorized", your computer's own `docker login` is stale and gets in the way. Run `docker logout`, then run the command again.
 
 </details>
 
