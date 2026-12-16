@@ -1,0 +1,205 @@
+---
+title: Troubleshooting
+sidebar_label: Troubleshooting
+sidebar_position: 6
+description: Common issues and copy-paste fixes for the most likely install problems.
+---
+
+import RemoveOlympus from './_remove-olympus.mdx';
+
+# Troubleshooting
+
+The most common issues during install, with one-line fixes you can copy and paste. Expand the one that matches your situation.
+
+<details>
+<summary><strong>❌ "Cannot connect to the Docker daemon"</strong></summary>
+
+Docker isn't running. Start it:
+
+- **macOS / Windows:** open the Docker Desktop app and wait for the whale icon to stop animating.
+- **Linux:** `sudo systemctl start docker` (and `sudo systemctl enable docker` to start it on boot).
+
+Re-run your install command afterwards.
+
+</details>
+
+<details>
+<summary><strong>❌ Port 8888 is already in use</strong></summary>
+
+**Most often this is a previous Olympus installer that is still running**, not another application. Find out which before doing anything — the fix is completely different:
+
+```bash
+docker ps -a --filter publish=8888 --format "table {{.Names}}\t{{.Image}}\t{{.Status}}"
+```
+
+- **Lists `olympus-setup`** → a previous Olympus install holds the port. Go to **A**.
+- **Prints nothing** → another program on your machine holds it. Go to **B**.
+
+---
+
+**A. A previous Olympus install has the port**
+
+Pick the option that matches what you want. **None of these delete downloaded Docker images**, so nothing is re-downloaded afterwards.
+
+**A1 — Just reopen the wizard.** If the container above shows as `Up`, the installer is still running and there is nothing to fix. Open it:
+
+```
+http://localhost:8888
+```
+
+**A2 — Restart everything, keeping your existing deployment.** Use this after a reboot, or if the wizard became unresponsive. No data is lost:
+
+```bash
+# Linux / macOS
+docker start olympus-setup
+cd ~/olympus/app && docker compose up -d      # only if you already deployed
+```
+
+```powershell
+# Windows PowerShell
+docker start olympus-setup
+cd "$env:USERPROFILE\olympus\app"; docker compose up -d
+```
+
+**A3 — Wipe everything and do a clean fresh install.**
+
+This frees the port and gives you a clean slate. The full procedure is **"I want to start over from scratch"** at the bottom of this page — it is kept in one place so the commands cannot drift.
+
+⚠️ It permanently deletes the data Olympus keeps itself (accounts, settings, search index, AI models). It removes only what the Olympus installer created: your files on the file shares, your test-share folders and everything else on this machine are left alone. Docker images are kept, so the reinstall is fast.
+
+---
+
+**B. Another program has the port**
+
+Find out what it is:
+
+```bash
+# Linux / macOS
+lsof -i :8888
+```
+
+```powershell
+# Windows PowerShell
+Get-NetTCPConnection -LocalPort 8888 | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Get-Process -Id $_ }
+```
+
+Then either stop that program, **or run the installer on a different host port** — change `-p 8888:8888` to e.g. `-p 9999:8888` in your install command and open `http://localhost:9999` instead.
+
+> Port 8888 belongs to the **installer**, not to the platform. Once deployment finishes you reach Olympus on your own domain over ports 80/443, so using a different installer port has no lasting effect.
+
+</details>
+
+<details>
+<summary><strong>❌ "This installer cannot download Olympus", or the deploy fails with "Failed to pull … olympusmobile/…" / "pull access denied"</strong></summary>
+
+Olympus's own images are private on Docker Hub. The install command signs the installer in with a read-only Docker Hub key: the `DOCKER_USERNAME` and `DOCKER_TOKEN` lines. An installer started without them, from a shortened or older copy of the command, downloads every other image and is then refused all of Olympus's. The wizard says so at the top of every step, and the deploy stops with the same message.
+
+Check the installer you are running. It prints **2** when it is signed in:
+
+```bash
+docker inspect olympus-setup --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -c '^DOCKER_'
+```
+
+**0:** run the install command from [Install](./install) again, exactly as shown. It replaces the installer with one that is signed in. The wizard's answers are not kept, so fill them in again, then deploy.
+
+**2, and Docker Hub still refuses:** the key in your copy of the command was replaced. Copy the current command from [Install](./install) and run it again.
+
+If the very first step, `docker pull olympusmobile/olympus-master-setup`, fails with "unauthorized", your computer's own `docker login` is stale and gets in the way. Run `docker logout`, then run the command again.
+
+</details>
+
+<details>
+<summary><strong>❌ The first install is very slow or appears stuck</strong></summary>
+
+The full platform is ~6 GB across 30+ container images and is downloaded in parallel after the wizard hits the **Deploy** step. On a 100 Mbps connection this takes ~10 minutes; on slow or metered connections, considerably longer.
+
+You can watch download progress in your original terminal (where `docker logs -f olympus-setup` is still running) — look for lines like `Pulling fs layer`, `Download complete`, etc.
+
+If a single image truly stalls, retry the wizard's **Deploy** step — it picks up where it left off; previously-downloaded layers are reused.
+
+</details>
+
+<details>
+<summary><strong>❌ I can't reach <code>http://&lt;server-ip&gt;:8888</code> from another machine</strong></summary>
+
+Your server is reachable on the network but the port is blocked by a firewall.
+
+- **Linux (ufw):** `sudo ufw allow 8888/tcp`
+- **Linux (firewalld):** `sudo firewall-cmd --add-port=8888/tcp --permanent && sudo firewall-cmd --reload`
+- **Windows:** open Windows Defender Firewall → Inbound Rules → New Rule → TCP → Specific local port `8888` → Allow.
+- **Cloud VM (AWS / GCP / Azure):** open inbound TCP 8888 in your VM's security group / network firewall rules.
+
+:::note
+For production, after install completes you'll only need ports **80** and **443** open, not 8888.
+:::
+
+</details>
+
+<details>
+<summary><strong>❌ The setup container exited or I lost the logs</strong></summary>
+
+Re-attach to the running container's logs:
+
+```bash
+docker logs -f olympus-setup
+```
+
+If `docker ps -a | grep olympus-setup` shows the container as `Exited`, restart it:
+
+```bash
+docker start olympus-setup && docker logs -f olympus-setup
+```
+
+If it keeps exiting, capture the full log for support:
+
+```bash
+docker logs olympus-setup > olympus-setup.log 2>&1
+```
+
+</details>
+
+<details>
+<summary><strong>❌ The app says "Olympus can't reach its server" (or "Unable to fetch Auth Modes")</strong></summary>
+
+The page loaded, but its call to `https://mobile-api.<your-domain>` failed. On a new **Private** install this is almost always the certificate: accepting the browser warning for `mobile.<your-domain>` does not cover `mobile-api.<your-domain>`, and that call happens in the background where no warning can be shown.
+
+1. **Install the Olympus certificate on this device** from `http://<your-server>/trust` (see [Post-Install](./post-install#self-signed-installs-trust-olympus-once-on-each-device)), then restart the browser.
+2. Quick fix for one browser: open `https://mobile-api.<your-domain>` once and accept the warning, then reload the app.
+3. Still failing? Check every name resolves: `ping mobile-api.<your-domain>` should answer from the server. Each name needs its own hosts-file entry or DNS record.
+
+</details>
+
+<details>
+<summary><strong>❌ Gemini Enterprise still behaves as before an Olympus update</strong></summary>
+
+Gemini Enterprise reads the list of Olympus tools only when the connector is **added**. Disconnecting and reconnecting only signs you in again, so it keeps using the tools as they were.
+
+Remove the Olympus connector and add it again (Admin → Connected apps), then sign in when asked. Do this after every Olympus update.
+
+</details>
+
+<details>
+<summary><strong>❌ I want to start over from scratch</strong></summary>
+
+:::danger This permanently deletes your Olympus installation and the data Olympus keeps itself
+That is user accounts, permissions, shares and comments, settings, chat history, the search index and embeddings, the downloaded AI models (often 5–30 GB) and the install's certificates. There is no undo.
+:::
+
+:::tip It removes only what the Olympus installer created. Nothing else is touched
+- **Your files are safe.** Files on your file shares (NAS, NFS, SMB), including everything uploaded through Olympus (uploads are stored on those shares), stay exactly where they are. Olympus mounts the shares inside its own containers, so removing the containers only disconnects them; nothing is deleted from a mount.
+- **Test shares are kept.** `~/olympus/data` and any test-share folder you chose stay on disk. Delete them yourself if you no longer need them.
+- **Nothing else in Docker.** Only containers started from `~/olympus/app`, and volumes and networks with Olympus's own names, are removed. Your other containers, volumes and networks (even a container of your own called `ollama`) and all Docker images stay, so the reinstall is fast.
+:::
+
+To keep the downloaded AI models, delete `|ollama_data|sd_models` from the volume line before running it. On a self-signed install, each device trusts the new install's certificate once more after the reinstall (the `/trust` page).
+
+<RemoveOlympus />
+
+Then re-run the [Install](./install) command. To remove Olympus for good instead — images, folders and the certificate on each device too — see [Uninstall](./uninstall).
+
+</details>
+
+## Still stuck?
+
+- 🐛 [Open an issue on GitHub](https://github.com/Olympus-io/olympus-genai-mobile-server-installation/issues)
+- ✉️ Email `support@olympus.io` — please include the output of `docker logs olympus-setup` so we can see what happened.
