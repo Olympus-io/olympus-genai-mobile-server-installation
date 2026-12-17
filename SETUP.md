@@ -257,6 +257,7 @@ docker rm -f olympus-setup >/dev/null 2>&1 || true && \
 docker pull olympusmobile/olympus-master-setup:latest && \
 docker run -d \
   --name olympus-setup \
+  --restart unless-stopped \
   -p 8888:8888 \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$HOME/olympus/app":"$HOME/olympus/app" \
@@ -278,6 +279,7 @@ docker rm -f olympus-setup *> $null; `
 docker pull olympusmobile/olympus-master-setup:latest; `
 docker run -d `
   --name olympus-setup `
+  --restart unless-stopped `
   -p 8888:8888 `
   -v /var/run/docker.sock:/var/run/docker.sock `
   -v "${env:USERPROFILE}\olympus\app:/olympus/app" `
@@ -298,6 +300,7 @@ docker rm -f olympus-setup >nul 2>&1
 docker pull olympusmobile/olympus-master-setup:latest && ^
 docker run -d ^
   --name olympus-setup ^
+  --restart unless-stopped ^
   -p 8888:8888 ^
   -v /var/run/docker.sock:/var/run/docker.sock ^
   -v "%USERPROFILE%\olympus\app:/olympus/app" ^

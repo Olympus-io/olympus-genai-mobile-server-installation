@@ -19,7 +19,7 @@ The docs site has a guided, tabbed walkthrough for Linux, macOS, and Windows. Th
 
 ```bash
 mkdir -p "$HOME/olympus/app" "$HOME/olympus/data" && \
-docker run -d --name olympus-setup \
+docker run -d --name olympus-setup --restart unless-stopped \
   -p 8888:8888 -v /var/run/docker.sock:/var/run/docker.sock \
   -v "$HOME/olympus/app":"$HOME/olympus/app" \
   -v "$HOME/olympus/data":"$HOME/olympus/data" \

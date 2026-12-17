@@ -6,6 +6,8 @@
 // eight olympusmobile/* images ("pull access denied"). The home page showed exactly such a
 // command until 2026-12-05.
 //
+// It must also pass --restart unless-stopped, or App Updates stops working after a reboot.
+//
 // Also checks that SETUP.md, README.md and the site carry ONE token value, so a rotation that
 // misses a copy fails here instead of on a customer's machine. The token is never printed.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -45,6 +47,12 @@ for (const file of files) {
           'the installer could not pull Olympus\'s own images');
       }
     }
+    // Without a restart policy the installer stays stopped after a reboot, and the
+    // platform's App Updates page answers "Setup app is not reachable" (STG-21).
+    if (!command.includes('--restart unless-stopped')) {
+      problems.push(`${where(start)}: this installer command has no --restart unless-stopped — ` +
+        'the installer would stay stopped after a reboot');
+    }
   }
 
   for (const m of text.matchAll(/dckr_pat_[A-Za-z0-9_-]+/g)) {
@@ -63,4 +71,4 @@ if (problems.length) {
   console.error('Installer command check FAILED:\n- ' + problems.join('\n- '));
   process.exit(1);
 }
-console.log(`Installer command check: ${launches} installer commands carry the Docker Hub sign-in; one token in use.`);
+console.log(`Installer command check: ${launches} installer commands carry the Docker Hub sign-in and --restart unless-stopped; one token in use.`);
