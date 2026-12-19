@@ -1575,9 +1575,22 @@
                     {
                       "key": "directoryId",
                       "value": "2918732"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "description": "Comments per page, 1-200 (default 50).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "beforeId",
+                      "value": "",
+                      "description": "Only comments older than this comment id (the first id of the previous page).",
+                      "disabled": true
                     }
                   ]
-                }
+                },
+                "description": "One page of the thread (since 2026-12-19): the newest `limit` comments (1-200, default 50), oldest first. `hasMore: true` in the answer means older comments exist: ask again with `beforeId` set to the id of the first (oldest) comment you got."
               },
               "response": [
                 {
@@ -1624,9 +1637,22 @@
                     {
                       "key": "fileId",
                       "value": "{{fileId}}"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "description": "Comments per page, 1-200 (default 50).",
+                      "disabled": true
+                    },
+                    {
+                      "key": "beforeId",
+                      "value": "",
+                      "description": "Only comments older than this comment id (the first id of the previous page).",
+                      "disabled": true
                     }
                   ]
-                }
+                },
+                "description": "One page of the thread (since 2026-12-19): the newest `limit` comments (1-200, default 50), oldest first. `hasMore: true` in the answer means older comments exist: ask again with `beforeId` set to the id of the first (oldest) comment you got."
               },
               "response": [
                 {
