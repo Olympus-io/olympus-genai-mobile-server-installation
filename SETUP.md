@@ -383,7 +383,7 @@ Once you open `http://localhost:8888` (or `http://<server-ip>:8888`), the wizard
 | 3. **Security & SSL**       | Pick **Let's Encrypt** (public only), **Self-Signed** (Olympus's own certificate authority), or **Custom** PEM upload |
 | 4. **Account Setup**        | Admin username/email/password + PostgreSQL password (Generate buttons available)                 |
 | 5. **GenAI Settings**       | Optional — wire up Gemini/OpenAI/Claude API keys, and Ollama (on this GPU host, or a remote Ollama server — the wizard shows what each of its models can do and offers to download an embedding model if it has none) |
-| 6. **License**              | **Olympus Core** (free) or **Enterprise** (paid key or 90-day trial)                             |
+| 6. **License**              | **Olympus Core** (free) or **Enterprise** (paid key or 90-day trial), then **I agree** to its license ([Community](https://www.olympus.io/license/), [Enterprise](https://www.olympus.io/license/enterprise/)) |
 | 7. **Optional Services**    | MailHog (test email), and pgAdmin / Redis Commander (database and cache consoles, off by default) — genuinely optional extras, safe to skip entirely |
 | 8. **File Shares**          | Point Olympus at the storage it manages — a real NFS/SMB share, or a self-contained test share   |
 | 9. **Final Deployment**     | Summary review, confirm checkbox, click **Deploy & Start Platform** (2–5 minutes)                |
