@@ -424,58 +424,6 @@
      "response": []
     },
     {
-     "name": "PUT /api/v1/entrance/logged-in",
-     "request": {
-      "method": "PUT",
-      "header": [
-       {
-        "key": "Content-Type",
-        "value": "application/json"
-       }
-      ],
-      "url": {
-       "raw": "{{baseUrl}}/api/v1/entrance/logged-in",
-       "host": [
-        "{{baseUrl}}"
-       ],
-       "path": [
-        "api",
-        "v1",
-        "entrance",
-        "logged-in"
-       ]
-      },
-      "description": "Okta/SSO callback verification — validates an externally issued JWT against the client key and mints an Olympus session. Fails with `OKTA_LOGIN_CHANNEL_DISABLED` unless `ssoSettings.authProvider` is set to `okta`.",
-      "auth": {
-       "type": "noauth"
-      },
-      "body": {
-       "mode": "raw",
-       "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"apiKey\": \"{{clientApiKey}}\",\n  \"jwt\": \"<okta-id-token>\"\n}",
-       "options": {
-        "raw": {
-         "language": "json"
-        }
-       }
-      }
-     },
-     "response": [
-      {
-       "name": "400 Bad Request — SSO not enabled",
-       "status": "Bad Request",
-       "code": 400,
-       "_postman_previewlanguage": "json",
-       "header": [
-        {
-         "key": "Content-Type",
-         "value": "application/json"
-        }
-       ],
-       "body": "{\n  \"errors\": [\n    {\n      \"code\": \"OKTA_LOGIN_CHANNEL_DISABLED\",\n      \"message\": \"OKTA Login is disabled, so user cannot be allowed to login via OKTA AUTH\"\n    }\n  ]\n}"
-      }
-     ]
-    },
-    {
      "name": "POST /api/v1/entrance/recover-password",
      "request": {
       "method": "POST",
@@ -3155,7 +3103,7 @@
           "get-settings"
          ]
         },
-        "description": "Current `authProvider` (`otp` / `okta`), `ssoEnabled` flag, the Okta config block, and `twoFactorAuthConfig.otpChannel` (`EMAIL` / `SMS`)."
+        "description": "Current 2-factor sign-in settings: `ssoEnabled` (whether sign-in asks for a one-time code after the password), `authProvider` (always `otp`) and `twoFactorAuthConfig.otpChannel` (`EMAIL` / `SMS` / `BOTH`). A stored method this server no longer supports is answered as `otp` with `ssoEnabled: false`."
        },
        "response": [
         {
@@ -3196,7 +3144,7 @@
           "update-settings"
          ]
         },
-        "description": "Replace the auth configuration. Setting `authProvider: \"okta\"` + `ssoEnabled: true` activates the `entrance/logged-in` SSO callback; leave `oktaConfig` out entirely when staying on OTP.\n\n⚠️ A bad Okta config can lock everyone out of login — verify in a private window before closing your admin session.",
+        "description": "Replace the 2-factor sign-in configuration. `authProvider` must be `otp` (anything else is `400 UNSUPPORTED_AUTH_PROVIDER`); `ssoEnabled: true` makes every password sign-in ask for a one-time code, sent over `twoFactorAuthConfig.otpChannel`.\n\n⚠️ An `SMS` / `BOTH` channel needs working AWS SNS credentials (`awsRegion`, `accessKeyId`, `secretKey`) — test with a second account in a private window before closing your admin session.",
         "body": {
          "mode": "raw",
          "raw": "{\n  \"twoFactorAuthConfig\": {\n    \"otpChannel\": \"EMAIL\"\n  },\n  \"authProvider\": \"otp\",\n  \"ssoEnabled\": false\n}",

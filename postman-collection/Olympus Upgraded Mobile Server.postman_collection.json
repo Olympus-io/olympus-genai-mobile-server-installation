@@ -173,36 +173,6 @@
               "response": []
             },
             {
-              "name": "PUT /api/v1/entrance/logged-in",
-              "request": {
-                "method": "PUT",
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  }
-                ],
-                "url": {
-                  "raw": "{{serverUrl}}/api/v1/entrance/logged-in",
-                  "host": [
-                    "{{serverUrl}}"
-                  ],
-                  "path": [
-                    "api",
-                    "v1",
-                    "entrance",
-                    "logged-in"
-                  ]
-                },
-                "description": "Okta/SSO callback verification: validates an externally issued JWT against the client key and mints an Olympus session. Fails with `OKTA_LOGIN_CHANNEL_DISABLED` unless the SSO provider is Okta.",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"email\": \"{{userEmail}}\",\n  \"apiKey\": \"{{clientApiKey}}\",\n  \"jwt\": \"<okta-id-token>\"\n}"
-                }
-              },
-              "response": []
-            },
-            {
               "name": "Login as User (saves userToken)",
               "request": {
                 "method": "PUT",
