@@ -4374,7 +4374,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"accessToken\": \"{{userToken}}\",\n  \"refreshToken\": \"{{refreshToken}}\",\n  \"directoryId\": \"{{directoryId}}\"\n}"
+                  "raw": "{\n  \"directoryId\": \"{{directoryId}}\"\n}"
                 }
               },
               "response": [
@@ -4857,12 +4857,6 @@
                       "key": "responseType",
                       "value": "link",
                       "description": "file (default): stream the file · link: return its download details",
-                      "disabled": true
-                    },
-                    {
-                      "key": "password",
-                      "value": "",
-                      "description": "The link password, when the link has one",
                       "disabled": true
                     },
                     {
@@ -10632,7 +10626,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"enabled\": false,\n  \"mountType\": \"nfs\",\n  \"mountPath\": \"10.0.0.5:/example\",\n  \"accessControlType\": \"CREATOR_ADMIN_OTHERS_NULL\",\n  \"isSharingEnabled\": true,\n  \"sharingLevel\": \"BOTH\",\n  \"allowAnonymousSharing\": true,\n  \"defaultSharingExpiryPeriod\": 0,\n  \"enableRealTimeFilePermissionCheck\": true,\n  \"isUsersHome\": false,\n  \"applicableUserTypes\": [],\n  \"maxFileSizeBytes\": null,\n  \"isGenAiEnabled\": true,\n  \"mountPointAdminUserIds\": [\n    1\n  ]\n}"
+                  "raw": "{\n  \"enabled\": false,\n  \"mountType\": \"nfs\",\n  \"mountPath\": \"10.0.0.5:/example\",\n  \"displayName\": \"Company files\",\n  \"accessControlType\": \"CREATOR_ADMIN_OTHERS_NULL\",\n  \"isSharingEnabled\": true,\n  \"sharingLevel\": \"BOTH\",\n  \"allowAnonymousSharing\": true,\n  \"defaultSharingExpiryPeriod\": 0,\n  \"enableRealTimeFilePermissionCheck\": true,\n  \"isUsersHome\": false,\n  \"applicableUserTypes\": [],\n  \"maxFileSizeBytes\": null,\n  \"isGenAiEnabled\": true,\n  \"mountPointAdminUserIds\": [\n    1\n  ]\n}"
                 }
               },
               "response": [

@@ -4600,7 +4600,7 @@
         },
         "body": {
          "mode": "raw",
-         "raw": "{\n  \"accessToken\": \"{{userToken}}\",\n  \"refreshToken\": \"{{refreshToken}}\",\n  \"directoryId\": \"{{directoryId}}\"\n}",
+         "raw": "{\n  \"directoryId\": \"{{directoryId}}\"\n}",
          "options": {
           "raw": {
            "language": "json"
@@ -5088,12 +5088,6 @@
            "key": "responseType",
            "value": "link",
            "description": "file (default): stream the file · link: return its download details",
-           "disabled": true
-          },
-          {
-           "key": "password",
-           "value": "",
-           "description": "The link password, when the link has one",
            "disabled": true
           },
           {
