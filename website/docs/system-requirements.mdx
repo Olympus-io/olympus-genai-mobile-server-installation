@@ -142,12 +142,16 @@ Plan on about **5 GB of RAM** and **12 GB of disk per million vectors** (half as
 
 | File Type                              | Chunk Size    | Overlap | Typical Chunks per File |
 | -------------------------------------- | ------------- | ------- | ----------------------- |
-| PDF (5 MB, ~300K chars)                | 2,500 chars   | 250     | ~130                    |
-| Word doc (3 MB, ~200K chars)           | 2,500 chars   | 250     | ~90                     |
-| PowerPoint (5 MB, ~250K chars)         | 2,500 chars   | 250     | ~110                    |
-| Image (OCR/description ~1K chars)      | 2,500 chars   | 250     | ~1                      |
-| CSV/Excel (tabular data)               | 100,000 chars | 0       | ~1–2                    |
-| Text/HTML (1 MB, ~20K chars)           | 2,500 chars   | 250     | ~9                      |
+| PDF (5 MB, ~300K chars)                | 2,000 chars   | 200     | ~190                    |
+| Word doc (3 MB, ~200K chars)           | 2,000 chars   | 200     | ~125                    |
+| PowerPoint (5 MB, ~250K chars)         | 2,000 chars   | 200     | ~155                    |
+| Image (OCR/description ~1K chars)      | 2,000 chars   | 200     | ~1                      |
+| CSV/Excel (~200K chars of rows)        | 4,000 chars   | 0       | ~55                     |
+| Text/HTML (1 MB, ~20K chars)           | 2,000 chars   | 200     | ~13                     |
+
+These are the default sizes. Up to 200 characters of each chunk name its document, folder and section. If your embedding model reads less than that at once, its own limit is the chunk size: about 1,600 characters with `mxbai-embed-large`.
+
+The example scenarios count about 130 chunks per PDF and 100 per Office document. If your files hold as much text as the ones in this table, plan on about half as many chunks again.
 
 :::tip
 GenAI features (embedding & search) can be enabled or disabled **per mount point**. If you don't need AI features on a mount, disable GenAI to skip Milvus/OpenSearch storage for those files entirely.
