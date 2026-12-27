@@ -31,9 +31,9 @@ The **customer-facing installation package** — no source code, just documentat
 
 | Scale | Files | Storage |
 |-------|-------|---------|
-| Small | 5,000 | 48 GB |
-| Medium | 50,000 | 570 GB |
-| Large | 100,000 | 1.1 TB |
+| Small | 5,000 | 49 GB |
+| Medium | 50,000 | 600 GB |
+| Large | 100,000 | 1.17 TB |
 
 ---
 
