@@ -415,51 +415,6 @@
        ]
       },
       {
-       "name": "GET /api/v1/utility/get-queued-job-status",
-       "request": {
-        "method": "GET",
-        "header": [
-         {
-          "key": "Content-Type",
-          "value": "application/json"
-         }
-        ],
-        "url": {
-         "raw": "{{serverUrl}}/api/v1/utility/get-queued-job-status?jobId=1",
-         "host": [
-          "{{serverUrl}}"
-         ],
-         "path": [
-          "api",
-          "v1",
-          "utility",
-          "get-queued-job-status"
-         ],
-         "query": [
-          {
-           "key": "jobId",
-           "value": "1"
-          }
-         ]
-        },
-        "description": "`jobId` is the `data.jobId` that `directory/create-zip` returns."
-       },
-       "response": [
-        {
-         "name": "400 response",
-         "status": "HTTP 400",
-         "code": 400,
-         "header": [
-          {
-           "key": "Content-Type",
-           "value": "application/json"
-          }
-         ],
-         "body": "{\"code\": \"E_MISSING_OR_INVALID_PARAMS\", \"problems\": [\"\\\"jobId\\\" is required, but it was not defined.\"], \"message\": \"The server could not fulfill this request (`GET /api/v1/utility/get-queued-job-status`) due to 1 missing or invalid parameter.\"}"
-        }
-       ]
-      },
-      {
        "name": "GET /api/v1/utility/get-system-time",
        "request": {
         "method": "GET",
