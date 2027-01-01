@@ -54,7 +54,7 @@ Windows launch, so nothing may infer the launch OS from its shape. Use the host-
 | If this changed in another repo… | Update here |
 |----------------------------------|-------------|
 | Setup wizard install steps / launch command | `SETUP.md` |
-| Any Sails or Flask API endpoint signature | Postman collection |
+| Any backend or Flask API endpoint signature | Postman collection |
 
 ## When working on… read first
 
